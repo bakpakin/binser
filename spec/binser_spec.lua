@@ -139,6 +139,23 @@ describe("binser", function()
         test_locked_metatable(function() end) -- strange but possible
     end)
 
+    it("Unregisters a default metatable by name", function()
+        local b = binser.newbinser()
+        local mt = {}
+        b.register(mt, "foo")
+        assert.are.equal(mt, b.unregister("foo"))
+        b.register(mt, "bar")
+        b.register({}, "foo")
+    end)
+
+    it("Unregisters a default metatable by reference", function()
+        local b = binser.newbinser()
+        local mt = {}
+        b.register(mt, "foo")
+        assert.are.equal(mt, b.unregister(mt))
+        b.register(mt, "foo")
+    end)
+
     it("Serializes custom type references", function()
         local mt = {
             name = "MyCoolType"
