@@ -698,9 +698,9 @@ local function newbinser()
     local function unregister(item)
         local name, metatable
         if type(item) == "string" then -- assume name
-            name, metatable = item, mts[item]
+            name, metatable = item, mts[item] or resources_by_name[item]
         else -- assume metatable
-            name, metatable = ids[item], item
+            name, metatable = ids[item] or resources[item], item
         end
         type_check(name, "string", "name")
         mts[name] = nil
